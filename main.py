@@ -1,36 +1,33 @@
-from biblioteca import Biblioteca
-from libros import LibroFisico
-from usuarios import Estudiante, Profesor, SolicitanteProtocol
+from library import Library
+from books import PhysicalBook
+from users import Student, Professor, ApplicantProtocol
 
-biblioteca = Biblioteca("Platzi Biblioteca")
+library = Library("Platzi Library")
 
-estudiante = Estudiante("Luis", "1123123123", "Sistemas")
-estudiante_1 = Estudiante("Jose", "56789", "Salud")
-profesor = Profesor("Felipe", "123123123")
-usuarios: list[SolicitanteProtocol] = [estudiante, estudiante_1, profesor]
+student = Student("Luis", "1123123123", "Systems")
+student_1 = Student("Jose", "56789", "Health")
+professor = Professor("Felipe", "123123123")
+users: list[ApplicantProtocol] = [student, student_1, professor]
 
-
-mi_libro = LibroFisico(
-    "100 Años de Soledad",
+my_book = PhysicalBook(
+    "One Hundred Years of Solitude",
     "Gabriel Garcia Marquez",
     "9781644734728",
     True,
 )
-mi_libro_no_disponible = LibroFisico(
-    "No disponible",
+my_unavailable_book = PhysicalBook(
+    "Unavailable",
     "Luis",
     "56789",
     True,
 )
-otro_libro = LibroFisico(
-    "El Principito",
+another_book = PhysicalBook(
+    "The Little Prince",
     "Saint-Exupéry",
     "9781644731234728",
     True,
 )
 
+library.books = [my_book, my_unavailable_book, another_book]
 
-biblioteca.libros = [mi_libro, mi_libro_no_disponible, otro_libro]
-
-
-print(biblioteca.libros)
+print(library.books)
