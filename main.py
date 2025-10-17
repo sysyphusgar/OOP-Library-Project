@@ -1,13 +1,13 @@
-from library import Library
 from books import PhysicalBook
-from users import Student, Professor, ApplicantProtocol
+from library import Library
+from users import Student, Professor, RequesterProtocol
 
-library = Library("Platzi Library")
+library = Library("Big Library")
 
 student = Student("Luis", "1123123123", "Systems")
 student_1 = Student("Jose", "56789", "Health")
 professor = Professor("Felipe", "123123123")
-users: list[ApplicantProtocol] = [student, student_1, professor]
+users: list[RequesterProtocol] = [student, student_1, professor]
 
 my_book = PhysicalBook(
     "One Hundred Years of Solitude",
@@ -24,7 +24,7 @@ my_unavailable_book = PhysicalBook(
 another_book = PhysicalBook(
     "The Little Prince",
     "Saint-Exupéry",
-    "9781644731234728",
+    "9781644731234728", 
     True,
 )
 
